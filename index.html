@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartRecall</title>
+<style>
+  body { font-family: Arial; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+  input { width: 55%; padding: 10px; font-size: 16px; }
+  select, button { padding: 10px; font-size: 16px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+  .card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+  .card img { width: 100%; height: 200px; object-fit: cover; }
+  .card p { margin: 8px; font-size: 14px; }
+  .mood { color: #5a4fcf; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>SmartRecall</h1>
+<p>Describe a memory and find the photo.</p>
+<input id="q" placeholder="e.g. a woman in red sitting alone">
+<select id="mood">
+  <option value="">Any mood</option>
+  <option>cozy and calm</option>
+  <option>happy and festive</option>
+  <option>peaceful and relaxing</option>
+  <option>romantic</option>
+  <option>lonely and quiet</option>
+  <option>busy and energetic</option>
+  <option>dramatic and moody</option>
+  <option>bright and colorful</option>
+</select>
+<button onclick="go()">Search</button>
+<div id="grid"></div>
+<script>
+async function go() {
+  const q = document.getElementById("q").value;
+  const mood = document.getElementById("mood").value;
+  const res = await fetch("/search?q=" + encodeURIComponent(q) + "&mood=" + encodeURIComponent(mood));
+  const data = await res.json();
+  document.getElementById("grid").innerHTML = data.length ? data.map(d =>
+    `<div class="card"><img src="/photos/${encodeURIComponent(d.file)}">
+     <p>${d.caption}</p>
+     <p class="mood">Mood: ${d.moods.join(", ")}</p>
+     <p>Score: ${d.score}</p></div>`).join("") : "<p>No photos match that mood.</p>";
+}
+document.getElementById("q").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+</script>
+</body>
+</html>
