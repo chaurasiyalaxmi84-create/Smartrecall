@@ -18,8 +18,21 @@ Instead of searching photos with exact keywords, you describe them the way you r
 1. CLIP/BLIP (via Hugging Face) generates a description for each photo.
 2. Photos and search queries are embedded into the same vector space.
 3. FAISS finds the closest photos using cosine similarity.
-4. Hybrid search combines keyword matching with CLIP search for better results.
+4. Hybrid search combines keyword matching with CLIP search.
 5. Mood labels let you filter photos by mood.
+
+
+ ## Results
+
+Evaluated on my test queries (`queries.json`):
+
+| Method | P@5 | R@10 | MRR | ms/query |
+|---|---|---|---|---|
+| Keyword | 0.20 | 0.74 | 0.68 | 0.0 |
+| CLIP only | 0.31 | 0.97 | 0.96 | 46.5 |
+| Hybrid | 0.33 | 0.97 | 0.94 | 53.5 |
+
+CLIP-based search found the right photo in the top 10 results 97% of the time, compared with 74% for keyword search. Hybrid gave the highest precision at 5 results.  
 
 ## Tech stack
 
