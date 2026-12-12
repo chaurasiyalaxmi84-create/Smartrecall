@@ -3,6 +3,15 @@
 A memory-based fuzzy search system for personal photo collections using Vision-Language Models.
 
 Instead of searching photos with exact keywords, you describe them the way you remember them (for example, "a happy day outdoors") and SmartRecall finds the best matches.
+![SmartRecall search results](ss7.png)
+
+
+
+
+
+![SmartRecall screenshot](ss8.png)
+
+
 
 ## How it works
 
